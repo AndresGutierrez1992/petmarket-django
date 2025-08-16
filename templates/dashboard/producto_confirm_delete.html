@@ -1,0 +1,38 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block page_title %}Eliminar Producto{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Confirmar Eliminación
+                </h5>
+            </div>
+            <div class="card-body text-center">
+                {% if producto.imagen %}
+                    <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" class="img-thumbnail mb-3" style="max-width: 150px;">
+                {% endif %}
+                <h6>¿Estás seguro de que deseas eliminar el producto?</h6>
+                <p class="text-muted">"{{ producto.nombre }}"</p>
+                <p class="text-warning">
+                    <i class="fas fa-info-circle me-1"></i>
+                    Esta acción no se puede deshacer.
+                </p>
+                
+                <form method="post" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger me-2">
+                        <i class="fas fa-trash me-2"></i>Sí, Eliminar
+                    </button>
+                    <a href="{% url 'productos:list' %}" class="btn btn-secondary">
+                        <i class="fas fa-times me-2"></i>Cancelar
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

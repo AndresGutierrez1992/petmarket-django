@@ -1,0 +1,7 @@
+Django==4.2
+Pillow==10.0.0
+
+Configuración principal: petmarket/settings.py, petmarket/urls.py
+Models y Admin: productos/models.py, productos/admin.py
+Views y URLs: productos/views.py, productos/urls.py, productos/forms.py
+Templates: todos los archivos HTML en la carpeta templates/
