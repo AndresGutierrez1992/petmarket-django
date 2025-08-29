@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+  <h2>Iniciar sesión</h2>
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="loginEmail" class="form-label">Correo electrónico</label>
+      <input type="email" class="form-control" id="loginEmail" name="email" required>
+    </div>
+    <div class="mb-3">
+      <label for="loginPassword" class="form-label">Contraseña</label>
+      <input type="password" class="form-control" id="loginPassword" name="password" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Ingresar</button>
+  </form>
+  <div class="mt-3">
+    <a href="{% url 'productos:register' %}">¿No tienes cuenta? Regístrate aquí</a><br>
+    <a href="{% url 'productos:password_reset' %}">¿Olvidaste tu contraseña?</a>
+  </div>
+  {% for message in messages %}
+    <div class="alert alert-warning mt-3">{{ message }}</div>
+  {% endfor %}
+</div>
+{% endblock %}

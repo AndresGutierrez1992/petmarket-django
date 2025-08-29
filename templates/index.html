@@ -21,16 +21,16 @@
             </div>
             <button class="carousel-control-prev" type="button" data-bs-target="#miCarrusel" data-bs-slide="prev">
                 <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Anteriorgit commit -m "first commit"</span>
+                <span class="visually-hidden">Anterior</span>
             </button>
-            <button class="carousel-control-n                <!-- Repetir para las demás preguntas -->ext" type="button" data-bs-target="#miCarrusel" data-bs-slide="next">
+            <button class="carousel-control-next" type="button" data-bs-target="#miCarrusel" data-bs-slide="next">
                 <span class="carousel-control-next-icon" aria-hidden="true"></span>
                 <span class="visually-hidden">Siguiente</span>
             </button>
         </div>
     </div>
 
-    <section>git commit -m "first commit"
+    <section>
         <h2 class="titulo1">¿Por que elegirnos?</h2>
         <div class="container my-5">
             <div class="row text-center">
@@ -57,28 +57,33 @@
         <h2 class="titulo2">Productos Destacados</h2>
         <div class="container my-5">
             <div class="row">
-                <div class="col-md-4 mb-4">
-                    <div class="card">
-                        {% if producto.imagen %}
-                            <img src="{{ producto.imagen.url }}" class="card-img-top" alt="{{ producto.nombre }}" loading="lazy">
-                        {% else %}
-                            <img src="{% static 'Imagenes/no-image.jpg' %}" class="card-img-top" alt="{{ producto.nombre }}" loading="lazy">
-                        {% endif %}
-                        <div class="card-body text-center">
-                            <h5 class="card-title">{{ producto.nombre }}</h5>
-                            <p class="card-text">
-                                <span class="text-primary fw-bold">${{ producto.precio }} COP</span>
-                                <br>
-                                <small class="text-muted">Stock: {{ producto.stock }}</small>
-                            </p>
-                            <a href="#" class="btn btn-primary">Comprar</a>
+                {% if productos %}
+                    {% for producto in productos %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card">
+                            {% if producto.imagen %}
+                                <img src="{{ producto.imagen.url }}" class="card-img-top" alt="{{ producto.nombre }}" loading="lazy">
+                            {% else %}
+                                <img src="{% static 'Imagenes/no-image.jpg' %}" class="card-img-top" alt="{{ producto.nombre }}" loading="lazy">
+                            {% endif %}
+                            <div class="card-body text-center">
+                                <h5 class="card-title">{{ producto.nombre }}</h5>
+                                <p class="card-text">
+                                    <span class="text-primary fw-bold">${{ producto.precio }} COP</span>
+                                    <br>
+                                    <small class="text-muted">Stock: {{ producto.stock }}</small>
+                                </p>
+                                <a href="#" class="btn btn-primary">Comprar</a>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="col-12">
-                    <p class="text-center">No hay productos disponibles en este momento.</p>
-                </div>
-            </div>git commit -m "first commit"
+                    {% endfor %}
+                {% else %}
+                    <div class="col-12">
+                        <p class="text-center">No hay productos disponibles en este momento.</p>
+                    </div>
+                {% endif %}
+            </div>
         </div>
     </section>
 
